@@ -1,0 +1,213 @@
+.sidebar {
+  margin-top      : 54px;
+  font-family     : "Roboto", sans-serif;
+  font-size    : 8px !important;
+  background-color: #708090;
+  color           : #333;
+}
+
+.sidebar .MuiTypography-root {
+  font-size: 14px !important;
+  font-family: "Inter", sans-serif !important;
+  color: #333 !important;
+}
+
+.sidebar-list {
+  padding-top: 8px;
+  font-weight: 500;
+}
+
+.toggle-btn {
+  color: #333 !important;
+}
+
+.section-header {
+  font-weight: 600;
+  font-size  : 14px;
+  color      : #555 !important;
+}
+
+.section-title {
+  font-size  : 13px !important;
+  font-weight: 600 !important;
+  color      : #444 !important;
+}
+
+.nav-item {
+  text-decoration: none;
+  color          : #333;
+  border-radius  : 8px;
+  margin         : 4px 8px;
+  transition     : background 0.2s;
+  font-size      : .875rem;
+}
+
+.nav-item:hover {
+  background-color: #e8f0fe;
+}
+
+.nav-item.active > .MuiListItem-root {
+  position: relative;
+  overflow: hidden;
+  color: #0313b0 !important;
+  border-radius: 8px;
+  z-index: 0;
+}
+
+.nav-item.active > .MuiListItem-root {
+  position: relative;
+  overflow: hidden;
+  color: #0313b0 !important;
+  border-radius: 8px;
+  z-index: 0;
+}
+
+/* Nền phủ 70% và căn giữa */
+.nav-item.active > .MuiListItem-root::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%); /* Căn giữa */
+  width: 90%; /* Chỉ phủ 70% chiều ngang */
+  height: 100%;
+  background-color: #e8f0fe;
+  border-radius: 8px;
+  z-index: -1; /* Nằm dưới nội dung */
+}
+
+.nav-item.active > .MuiListItem-root svg {
+  color: #0313b0 !important;
+}
+
+.nav-item.active > .MuiListItem-root .MuiListItemText-primary {
+  color: #0313b0 !important;
+  font-weight: 600 !important;
+}
+
+
+.add-btn {
+  color: #555 !important;
+}
+
+.tag-item {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  padding-right  : 8px;
+}
+
+.delete-btn {
+  color: #999 !important;
+}
+
+.delete-btn:hover {
+  color: #e53935 !important;
+}
+
+/* Ẩn scrollbar nhưng vẫn cuộn được */
+::-webkit-scrollbar {
+  width : 0px;
+  height: 0px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Cho Firefox */
+* {
+  scrollbar-width   : none;
+  /* ẩn thanh scrollbar */
+  -ms-overflow-style: none;
+  /* IE 10+ */
+}
+
+/* Đồng nhất kích thước icon */
+.sidebar .MuiListItemIcon-root {
+  min-width: 48px !important; /* giữ không gian đều nhau */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sidebar .MuiListItemIcon-root svg {
+  width: 22px;
+  height: 22px;
+  color: #555;  
+}
+
+/* Khi sidebar thu nhỏ: icon vẫn căn giữa */
+.sidebar .nav-item .MuiListItem-root {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 6px 12px;
+}
+
+/* Khi thu nhỏ thì căn giữa toàn bộ icon */
+.sidebar .nav-item .MuiListItem-root.MuiListItem-gutters {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Khi sidebar mở rộng */
+.sidebar.expanded .MuiListItemIcon-root svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Làm nút toggle menu cũng căn giữa và cùng kích thước */
+.sidebar .toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: auto;
+}
+
+/* Đảm bảo các section title căn chuẩn theo icon */
+.sidebar .section-header .MuiListItemText-root {
+  margin-left: 4px;
+}
+
+/* Căn giữa icon trong chế độ thu nhỏ */
+.sidebar:not(.expanded) .MuiListItemIcon-root {
+  justify-content: center;
+}
+
+/* ---- TOGGLE BUTTON FIX ---- */
+
+/* Nút menu toggle chung */
+.sidebar .toggle-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 56px;
+  cursor: pointer;
+  color: #555;
+  transition: all 0.3s ease;
+}
+
+/* Khi sidebar mở rộng: icon nằm sát trái */
+.sidebar.expanded .toggle-btn {
+  justify-content: flex-start;
+  padding-left: 12px;
+}
+
+/* Khi sidebar thu nhỏ: icon căn giữa */
+.sidebar:not(.expanded) .toggle-btn {
+  justify-content: center;
+  padding-left: 0;
+}
+
+/* Giữ cho icon trong toggle có cùng kích thước */
+.sidebar .toggle-btn svg {
+  width: 24px;
+  height: 24px;
+}

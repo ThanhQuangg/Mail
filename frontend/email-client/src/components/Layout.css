@@ -1,0 +1,86 @@
+Root bao toàn màn hình
+.layout-root {
+  display       : flex;
+  flex-direction: column;
+  height        : 100vh;
+  overflow      : hidden;
+}
+
+/* Nội dung dưới Toolbar */
+.layout-content {
+  display   : flex;
+  flex-grow : 1;
+  overflow  : hidden;
+  margin-top: 55px;
+  height: 100%;
+  /* đẩy sidebar xuống dưới toolbar */
+}
+
+/* Sidebar bên trái */
+.layout-sidebar {
+  /* margin-top      : 64px; */
+  border-right    : 1px solid #eee;
+  background-color: #fafafa;
+  height          : calc(100vh - 64px);
+  /* tránh đè Toolbar */
+  overflow-y      : auto;
+  transition      : width 0.3s;
+}
+
+/* Nội dung chính */
+.layout-main {
+  flex-grow       : 1;
+  border-color    : lightgray;
+  border-style    : solid;
+  border-width    : 0;
+  box-sizing      : border-box;
+  background-color: lightgray;
+  display         : flex;
+  flex-direction  : column;
+  overflow        : hidden;
+  overflow-y      : auto;
+  justify-content: center;   /* canh giữa ngang */
+  align-items     : center; /* Canh giữa theo chiều ngang */
+  padding: 10px;    
+  
+}
+
+.layout-main-inner {
+  width: 95%;
+  height: 100%;
+  max-width: 1200px;          
+  background-color: white;
+  border: 1px solid #ddd;     /* viền xám nhạt */
+  border-radius: 8px;         /* bo góc nhẹ */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08); /* đổ bóng nhẹ */
+  padding: 20px;
+  margin-top: 15px;
+  margin-left: 7px;
+ 
+}
+
+/* Chia đôi list + detail */
+.layout-main-split {
+  display  : flex;
+  flex-grow: 1;
+  overflow : hidden;
+}
+
+/* Danh sách email */
+.layout-email-list {
+  width           : 100%;
+  background-color: #fff;
+  /* border          : 1px solid #ddd; */
+  border-radius   : 8px;
+  /* box-shadow      : 0 1px 3px rgba(0, 0, 0, 0.1); */
+  margin          : 16px;
+  padding         : 12px;
+  overflow-y      : auto;
+}
+
+/* Chi tiết email */
+.layout-email-detail {
+  flex-grow       : 1;
+  overflow-y      : auto;
+  background-color: #fff;
+}

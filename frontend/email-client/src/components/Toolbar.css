@@ -1,0 +1,53 @@
+/* Thanh AppBar */
+.toolbar-appbar {
+    box-shadow: none !important;
+    border-bottom: 1px solid #eee;
+  }
+  
+  /* Container chính */
+  .toolbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  /* Logo */
+  .toolbar-logo img {
+    background-color: white ;
+    height: 50px;
+    border-radius: 4px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    /* box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.15); */
+    border: "2px solid white";
+   
+  }
+  
+  /* Nút soạn thư */
+  .toolbar-compose-btn {
+    text-transform: none !important;
+    border-radius: 8px !important;
+    font-size: 20px  !important;
+    background-color: #2563eb !important;
+  }
+  .toolbar-compose-btn:hover {
+    background-color: #1e40af !important;
+  }
+  
+  /* Ô tìm kiếm */
+  .toolbar-search {
+    flex-grow: 0.6;
+    background-color: #f3f3f3;
+    border-radius: 8px;
+  }
+  .toolbar-search input {
+    padding: 8px;
+  }
+  
+  /* Các icon bên phải */
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  

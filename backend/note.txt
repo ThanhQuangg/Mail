@@ -1,0 +1,5 @@
+@PostMapping
+@PreAuthorize("isAuthenticated()") // Chỉ user đã đăng nhập mới chặn email
+public ResponseEntity<BlockedEmailsDTO> blockEmail(@Valid @RequestBody BlockedEmailsDTO blockedEmailsDTO) {
+    // ...
+}

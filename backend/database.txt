@@ -1,0 +1,185 @@
+-- Create Database
+CREATE DATABASE email_management_system;
+USE email_management_system;
+
+-- User Table
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    phone_number VARCHAR(15),
+    alternate_email VARCHAR(100),
+    role ENUM('ADMIN', 'USER') DEFAULT 'USER',
+    is_active BOOLEAN DEFAULT TRUE,
+    email_verified BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMP NULL DEFAULT NULL
+);
+
+-- Email Table
+CREATE TABLE emails (
+    email_id INT AUTO_INCREMENT PRIMARY KEY,
+    sender_id INT NOT NULL,
+    subject VARCHAR(255),
+    body TEXT,
+    is_starred BOOLEAN DEFAULT FALSE,
+    is_deleted BOOLEAN DEFAULT FALSE,
+    is_spam BOOLEAN DEFAULT FALSE,
+    folder ENUM('INBOX', 'SENT', 'TRASH', 'ARCHIVE') DEFAULT 'INBOX',
+    parent_email_id INT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (sender_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (parent_email_id) REFERENCES emails(email_id) ON DELETE SET NULL,
+    INDEX idx_sender_folder (sender_id, folder)
+);
+
+-- Recipient Types Lookup Table
+CREATE TABLE recipient_types (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    type_name VARCHAR(10) UNIQUE NOT NULL
+);
+
+-- Populate recipient types
+INSERT INTO recipient_types (type_name) VALUES ('TO'), ('CC'), ('BCC');
+
+-- Email Recipients Table
+CREATE TABLE email_recipients (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email_id INT NOT NULL,
+    recipient_id INT NOT NULL,
+    recipient_type_id INT NOT NULL,
+    FOREIGN KEY (email_id) REFERENCES emails(email_id) ON DELETE CASCADE,
+    FOREIGN KEY (recipient_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (recipient_type_id) REFERENCES recipient_types(id),
+    INDEX idx_recipient_email (email_id)
+);
+
+-- User Settings Table
+CREATE TABLE user_settings (
+    setting_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNIQUE NOT NULL,
+    signature TEXT,
+    dark_mode BOOLEAN DEFAULT FALSE,
+    language ENUM('EN', 'VI') DEFAULT 'VI',
+    font VARCHAR(50) DEFAULT 'Arial',
+    font_color VARCHAR(7) DEFAULT '#000000',
+    two_factor_auth BOOLEAN DEFAULT FALSE,
+    offline_mode BOOLEAN DEFAULT FALSE,
+    backup_email VARCHAR(100),
+    timezone VARCHAR(50) DEFAULT 'UTC',
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+-- Domain Management Table
+CREATE TABLE domains (
+    domain_id INT AUTO_INCREMENT PRIMARY KEY,
+    domain_name VARCHAR(100) UNIQUE NOT NULL,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- User Groups Table
+CREATE TABLE user_groups (
+    group_id INT AUTO_INCREMENT PRIMARY KEY,
+    group_name VARCHAR(100) UNIQUE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Group Members Table
+CREATE TABLE group_members (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    group_id INT NOT NULL,
+    user_id INT NOT NULL,
+    FOREIGN KEY (group_id) REFERENCES user_groups(group_id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+-- Storage Management Table
+CREATE TABLE storage_usage (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNIQUE NOT NULL,
+    used_space BIGINT DEFAULT 0, -- in bytes
+    allocated_space BIGINT DEFAULT 1073741824, -- 1 GB default
+    email_count INT DEFAULT 0,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+-- Index Optimization
+CREATE INDEX idx_email_folder ON emails (folder);
+CREATE INDEX idx_user_status ON users (is_active);
+
+-- Email Labels Table
+CREATE TABLE email_labels (
+    label_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    label_name VARCHAR(50) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+CREATE TABLE email_label_mapping (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email_id INT NOT NULL,
+    label_id INT NOT NULL,
+    FOREIGN KEY (email_id) REFERENCES emails(email_id) ON DELETE CASCADE,
+    FOREIGN KEY (label_id) REFERENCES email_labels(label_id) ON DELETE CASCADE
+);
+
+-- Blocked Emails Table
+CREATE TABLE blocked_emails (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    blocked_email VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+-- Email Alias Table
+CREATE TABLE email_aliases (
+    alias_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    alias_email VARCHAR(100) UNIQUE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+CREATE TABLE offices (
+    office_id INT AUTO_INCREMENT PRIMARY KEY,
+    office_name VARCHAR(100) UNIQUE NOT NULL,
+    location VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE positions (
+    position_id INT AUTO_INCREMENT PRIMARY KEY,
+    position_name VARCHAR(50) UNIQUE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Thêm một số chức vụ mẫu
+INSERT INTO positions (position_name) VALUES ('TRUONG_PHONG'), ('NHAN_VIEN'), ('QUAN_LY');
+
+CREATE TABLE office_managers (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    office_id INT NOT NULL,
+    user_id INT NOT NULL,
+    position_id INT NOT NULL,
+    FOREIGN KEY (office_id) REFERENCES offices(office_id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (position_id) REFERENCES positions(position_id) ON DELETE CASCADE,
+    UNIQUE (office_id, user_id), -- Một văn phòng chỉ có một trưởng phòng
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE email_signatures (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    signature_name VARCHAR(255) NOT NULL,
+    signature_content TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
